@@ -39,6 +39,8 @@ function Navbar() {
   const [readLinks] = useState(navLinks);
   const [open, setOpen] = useState(false);
 
+  const [profileOpn, setProfileOpn] = useState(false);
+   
   //   showing links
   const resultLinks = useMemo(() => {
     return readLinks.map((item, index) => {
@@ -74,10 +76,11 @@ function Navbar() {
 
 
   return (
-    <div className=" relative px-4  py-9">
+    <div className={` relative px-4  py-9  `}>
       <div className="flex justify-between items-center">
         {/* logo */}
         <img
+          loading="lazy"
           src={Logo}
           alt="logo"
           className="w-30 cursor-pointer"
@@ -100,30 +103,37 @@ function Navbar() {
           {/* drop down list */}
           <div className="group relative ">
             <User
-              onClick={() => (usersToken ? null : nav("/login"))}
+              onClick={() => {
+                usersToken ? null : nav("/login");
+                setProfileOpn(!profileOpn);
+              }}
               className="cursor-pointer"
             />
             <div
-              className={`${usersToken ? " group-hover:block" : " group-hover:hidden"} hidden dropdown-menu absolute right-0 pt-4 cursor-pointer   `}
+              className={`
+                ${usersToken ? " md:group-hover:block" : " md:group-hover:hidden"} ${profileOpn ? "block md:hidden" : "hidden"}  dropdown-menu absolute left-[-90%] translate-x-[-50%] md:right-[-200%] pt-4 cursor-pointer 
+
+                `}
             >
-              <div className="flex flex-col gap-y-2 bg-slate-100 text-gray-500 w-36 py-3 px-5 rounded-2xl">
+              <div className="flex flex-col justify-center gap-y-2 bg-slate-400 text-white w-46 py-5 px-7 md:w-36 md:py-3 md:px-5 rounded-2xl">
                 <Link
                   to={"/profile"}
                   className=" cursor-pointer text-center hover:text-black capitalize fw "
                 >
                   my profile
                 </Link>
-
+                <hr />
                 <Link
                   to={"/orders"}
-                  className=" cursor-pointer text-center hover:text-black  capitalize"
+                  className=" cursor-pointer text-center hover:text-black  capitalize fw"
                 >
                   orders
                 </Link>
+                <hr />
 
                 <button
                   type="button"
-                  className=" cursor-pointer hover:text-black capitalize"
+                  className=" cursor-pointer bg-orange-400 hover:bg-orange-500 rounded capitalize fw"
                   onClick={logOut}
                 >
                   logout
