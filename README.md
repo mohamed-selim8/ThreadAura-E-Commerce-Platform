@@ -165,27 +165,6 @@ npm run dev
 
 ---
 
-# 🔑 Environment Variables
-
-Create a `.env` file inside the backend folder.
-
-```env
-PORT=3000
-
-MONGO_URI=your_mongodb_connection
-
-JWT_SECRET=your_secret_key
-
-CLOUDINARY_NAME=your_cloudinary_name
-
-CLOUDINARY_API_KEY=your_api_key
-
-CLOUDINARY_SECRET_KEY=your_secret
-
-```
-
----
-
 # 🚀 Running the Application
 
 Frontend:
@@ -575,8 +554,6 @@ You can deploy the application using:
 ## Backend
 
 - Render
-- Railway
-- Cyclic
 
 ## Database
 
@@ -612,17 +589,8 @@ git commit -m "Add new feature"
 git push origin feature/new-feature
 ```
 
-5. Open a Pull Request.
-
 ---
 
-# 📄 License
-
-This project is licensed under the **MIT License**.
-
-You are free to use, modify, and distribute this project for educational and commercial purposes.
-
----
 
 # 👨‍💻 Author
 
@@ -633,41 +601,15 @@ Frontend Developer | MERN Stack Developer
 GitHub:
 
 ```text
-https://github.com/YOUR_USERNAME
+https://github.com/mohamed-selim8
 ```
 
 LinkedIn:
 
 ```text
-https://linkedin.com/in/YOUR_USERNAME
+https://linkedin.com/in/mohamed-selim-82039336b‏
 ```
 
-Portfolio:
-
-```text
-https://your-portfolio.com
-```
-
----
-
-# 🙏 Acknowledgments
-
-Special thanks to:
-
-- React Team
-- Express.js
-- MongoDB
-- Tailwind CSS
-- Cloudinary
-- Open Source Community
-
----
-
-# ⭐ Support
-
-If you found this project helpful, consider giving it a **⭐ Star** on GitHub.
-
-It helps others discover the project and motivates future improvements.
 
 ---
 
