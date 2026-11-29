@@ -26,17 +26,20 @@ function App() {
   let { pathname } = useLocation();
   let paths = ["/", "/collection"];
 
+  const pathUnique = [
+    "/admin",
+    "/admin/",
+    "/admin/add",
+    "/admin/products",
+    "/login",
+    "/admin/orders",
+  ];
+
   return (
     <div>
       {/* navbar to apply in all route */}
 
-      {pathname === "/admin" ||
-      pathname === "/admin/add" ||
-      pathname === "/admin/products" ||
-      pathname === "/login" ||
-      pathname === "/admin/orders" ? null : (
-        <Navbar />
-      )}
+      {pathUnique.includes(pathname) ? null : <Navbar />}
 
       <ToastContainer />
       {paths.includes(pathname) && <Searchbar />}
@@ -60,14 +63,7 @@ function App() {
         <Route path="/product/:prod_id" element={<Product />} />
       </Routes>
 
-      {pathname === "/admin" ||
-      pathname === "/admin/add" ||
-      pathname === "/admin/products" ||
-      pathname === "/login" ||
-      pathname == "/place-order" ||
-      pathname === "/admin/orders" ? null : (
-        <Footer />
-      )}
+      {pathUnique.includes(pathname) ? null : <Footer />}
     </div>
   );
 }
